@@ -94,7 +94,7 @@ export function Footer() {
 
         {/* Legal Bottom Bar */}
         <div className="pt-6 border-t border-[#efe6d2]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#efe6d2]/85 tracking-[-0.015em]">
-          <p>&copy; Zip&rsquo;s, 214 Main Street, Marfa, Texas 79843</p>
+          <p>&copy; DELTA X, 214 Main Street, Marfa, Texas 79843</p>
           <div className="flex items-center gap-6">
             <a href="#visit" className="hover:text-[#f1c840] transition-colors">
               Privacy
