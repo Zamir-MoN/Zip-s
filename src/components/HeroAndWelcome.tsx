@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { RollButton } from "./RollButton";
 import { RIBBON_PATHS } from "./SvgArtwork";
 
 export function HeroAndWelcome() {
+  const [sliceHovered, setSliceHovered] = useState(false);
   return (
     <section
       id="top"
@@ -147,20 +148,42 @@ export function HeroAndWelcome() {
               bottom: "9.5%",
             }}
           >
-            <img
-              src="/images/hero/pie-slice.webp"
-              alt="A single slice of cherry pie pulled out from the whole pie"
-              width={827}
-              height={752}
-              className="w-full h-auto pie-shadow select-none"
-            />
+            <a
+              href="#menu"
+              onMouseEnter={() => setSliceHovered(true)}
+              onMouseLeave={() => setSliceHovered(false)}
+              onFocus={() => setSliceHovered(true)}
+              onBlur={() => setSliceHovered(false)}
+              aria-label="Cherry pie slice, $6 — view menu"
+              className="pointer-events-auto block cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1c840]"
+            >
+              <img
+                src="/images/hero/pie-slice.webp"
+                alt="A single slice of cherry pie pulled out from the whole pie"
+                width={827}
+                height={752}
+                className="w-full h-auto select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  transform: sliceHovered
+                    ? "translate(12px, -14px) rotate(4deg) scale(1.05)"
+                    : "translate(0px, 0px) rotate(0deg) scale(1)",
+                  filter: sliceHovered
+                    ? "drop-shadow(0 38px 42px rgba(6, 18, 42, 0.48))"
+                    : "drop-shadow(0 28px 34px rgba(8, 22, 48, 0.32))",
+                }}
+              />
+            </a>
           </div>
 
           {/* Tilted Butter-Yellow "$6" Price Sticker */}
           <a
             href="#menu"
             data-hero-price
-            className="pointer-events-auto absolute flex items-center justify-center transition-transform duration-300 hover:scale-105 hover:-rotate-3"
+            onMouseEnter={() => setSliceHovered(true)}
+            onMouseLeave={() => setSliceHovered(false)}
+            onFocus={() => setSliceHovered(true)}
+            onBlur={() => setSliceHovered(false)}
+            className="pointer-events-auto absolute flex items-center justify-center focus:outline-none"
             style={{
               left: "77.4%",
               bottom: "17.2%",
@@ -169,7 +192,17 @@ export function HeroAndWelcome() {
             }}
             aria-label="Cherry pie slice, $6 — view menu"
           >
-            <div className="w-full h-full bg-[#f1c840] price-sticker flex items-center justify-center text-[#0d3f87] text-[clamp(28px,2.5vw,38px)] shadow-[0_8px_18px_rgba(8,22,48,0.22)]">
+            <div
+              className="w-full h-full bg-[#f1c840] price-sticker flex items-center justify-center text-[#0d3f87] text-[clamp(28px,2.5vw,38px)] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: sliceHovered
+                  ? "translate(10px, -10px) skewX(-3deg) skewY(1.5deg) rotate(3deg) scale(1.1)"
+                  : "skewX(-3deg) skewY(1.5deg) rotate(-5deg) scale(1)",
+                boxShadow: sliceHovered
+                  ? "0 16px 28px rgba(6, 18, 42, 0.34)"
+                  : "0 8px 18px rgba(8, 22, 48, 0.22)",
+              }}
+            >
               $6
             </div>
           </a>
@@ -193,18 +226,38 @@ export function HeroAndWelcome() {
             data-hero-slice
             className="absolute left-1/2 translate-x-[4%] bottom-[26px] w-[165px] sm:w-[195px]"
           >
-            <img
-              src="/images/hero/pie-slice.webp"
-              alt="A single slice of cherry pie"
-              width={827}
-              height={752}
-              className="w-full h-auto pie-shadow select-none"
-            />
+            <a
+              href="#menu"
+              onMouseEnter={() => setSliceHovered(true)}
+              onMouseLeave={() => setSliceHovered(false)}
+              aria-label="Cherry pie slice, $6 — view menu"
+              className="pointer-events-auto block"
+            >
+              <img
+                src="/images/hero/pie-slice.webp"
+                alt="A single slice of cherry pie"
+                width={827}
+                height={752}
+                className="w-full h-auto pie-shadow select-none transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95"
+                style={{
+                  transform: sliceHovered
+                    ? "translate(6px, -8px) rotate(3deg) scale(1.05)"
+                    : "scale(1)",
+                }}
+              />
+            </a>
           </div>
           <a
             href="#menu"
             data-hero-price
-            className="pointer-events-auto absolute right-[8%] bottom-[44px] w-[62px] h-[58px] bg-[#f1c840] price-sticker flex items-center justify-center text-[#0d3f87] text-[28px] shadow-[0_8px_16px_rgba(8,22,48,0.22)]"
+            onMouseEnter={() => setSliceHovered(true)}
+            onMouseLeave={() => setSliceHovered(false)}
+            className="pointer-events-auto absolute right-[8%] bottom-[44px] w-[62px] h-[58px] bg-[#f1c840] price-sticker flex items-center justify-center text-[#0d3f87] text-[28px] shadow-[0_8px_16px_rgba(8,22,48,0.22)] transition-transform duration-300"
+            style={{
+              transform: sliceHovered
+                ? "translate(4px, -6px) skewX(-3deg) skewY(1.5deg) rotate(3deg) scale(1.08)"
+                : "skewX(-3deg) skewY(1.5deg) rotate(-5deg) scale(1)",
+            }}
             aria-label="Cherry pie slice, $6"
           >
             $6
