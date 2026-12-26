@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Slow Morning";
+  src: url("/fonts/slow-morning.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --otto-cobalt: #0d3f87;
+  --otto-cream: #efe6d2;
+  --otto-yellow: #f1c840;
+  --otto-coral: #d95848;
+  --otto-sky: #a9bfd8;
+  --otto-gray: #5f5d59;
+  --otto-white: #ffffff;
+  --font-display: "Slow Morning", cursive;
+  --font-sans: "General Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--otto-cream);
+    color: var(--otto-cobalt);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--otto-cream);
+    color: var(--otto-cobalt);
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-sans-otto {
+  font-family: var(--font-sans);
+}
+
+/* Organic hand-cut wavy square tile mask */
+.mask-organic-tile {
+  -webkit-mask-image: url("/images/masks/menu-tile.svg");
+  mask-image: url("/images/masks/menu-tile.svg");
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* Hand-cut slightly skewed paper price tag */
+.price-sticker {
+  transform: skewX(-3deg) skewY(1.5deg) rotate(-5deg);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Dual-font rolling hover effect */
+.roll-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.roll-viewport {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 1.5em;
+  overflow: hidden;
+}
+
+.roll-text-rest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+.roll-text-hover {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+.roll-trigger:hover .roll-text-rest,
+.roll-trigger:focus-visible .roll-text-rest {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.roll-trigger:hover .roll-text-hover,
+.roll-trigger:focus-visible .roll-text-hover {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .roll-text-rest,
+  .roll-text-hover {
+    transition: none;
+  }
+}
+
+/* Realistic floating food cutout shadows */
+.pie-shadow {
+  filter: drop-shadow(0 28px 34px rgba(8, 22, 48, 0.32));
+}
+
+.dish-shadow {
+  filter: drop-shadow(0 18px 20px rgba(8, 22, 48, 0.22));
+}
+
+.cherry-shadow {
+  filter: drop-shadow(0 16px 20px rgba(8, 22, 48, 0.34));
+}
+
+.chair-shadow {
+  filter: drop-shadow(0 10px 14px rgba(13, 63, 135, 0.14));
+}
+
+.polaroid-shadow {
+  box-shadow: 0 12px 24px rgba(13, 63, 135, 0.16);
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom select arrow inside reservation inputs */
+.otto-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230d3f87' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 44px;
+}
+
+/* Focus outlines */
+:focus-visible {
+  outline: 2px solid var(--otto-cobalt);
+  outline-offset: 2px;
+}
